@@ -31,5 +31,5 @@ test('simulation uses elapsed time and retains frame-rate scaling', () => {
 
 test('local rules are explicitly marked as awaiting validation', () => {
   assert.match(html, /not yet locally validated/);
-  assert.match(html, /placeholder mechanic/);
+  assert.match(html, /practice mechanic is temporary/);
 });
