@@ -1,0 +1,29 @@
+name: Prototype checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run prototype smoke tests
+        run: node --test tests/prototype-smoke.test.mjs
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert scripts, "No inline application script found"
+          Path("/tmp/bah-on-eh-inline.js").write_text("\n".join(scripts))
+          PY
+          node --check /tmp/bah-on-eh-inline.js
