@@ -4,6 +4,13 @@ import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
+test('3D scene and animated player models are present', () => {
+  assert.match(html, /three\.module\.js/);
+  assert.match(html, /function kid\(/);
+  assert.match(html, /requestAnimationFrame\(frame\)/);
+  assert.match(html, /BRUNEI SCHOOL COURTYARD/);
+});
+
 test('mobile viewport and touch-safe canvas remain configured', () => {
   assert.match(html, /name="viewport"[^>]*width=device-width/);
   assert.match(html, /touch-action:none/);
@@ -11,18 +18,18 @@ test('mobile viewport and touch-safe canvas remain configured', () => {
   assert.match(html, /pointermove/);
 });
 
-test('interrupted touch or pointer gestures always release aim state', () => {
+test('interrupted touch gestures release aim state', () => {
   assert.match(html, /addEventListener\('pointercancel',endAim\)/);
   assert.match(html, /addEventListener\('lostpointercapture',endAim\)/);
 });
 
-test('simulation uses elapsed time rather than raw frame count', () => {
+test('simulation uses elapsed time and retains frame-rate scaling', () => {
   assert.match(html, /const step=last\?Math\.min\(\(t-last\)\/16\.6667,2\):1/);
   assert.match(html, /Math\.pow\(\.986,step\)/);
   assert.match(html, /physics\(shooter,step\)/);
 });
 
-test('prototype clearly identifies rules as unvalidated', () => {
-  assert.match(html, /rules and scoring still need validation/);
-  assert.match(html, /Not yet a rules-certified version/);
+test('local rules are explicitly marked as awaiting validation', () => {
+  assert.match(html, /not yet locally validated/);
+  assert.match(html, /placeholder mechanic/);
 });
