@@ -16,14 +16,14 @@ jobs:
           node-version: 22
       - name: Run prototype smoke tests
         run: node --test tests/prototype-smoke.test.mjs
-      - name: Check inline JavaScript syntax
+      - name: Check browser module JavaScript syntax
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
           html = Path("index.html").read_text()
-          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-          assert scripts, "No inline application script found"
-          Path("/tmp/bah-on-eh-inline.js").write_text("\n".join(scripts))
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.S)
+          assert scripts, "No browser script found"
+          Path("/tmp/bah-on-eh-inline.mjs").write_text("\\n".join(scripts))
           PY
-          node --check /tmp/bah-on-eh-inline.js
+          node --check /tmp/bah-on-eh-inline.mjs
