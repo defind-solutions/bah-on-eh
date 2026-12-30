@@ -22,8 +22,8 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text()
-          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.S)
+          scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.S)
           assert scripts, "No browser script found"
-          Path("/tmp/bah-on-eh-inline.mjs").write_text("\\n".join(scripts))
+          Path("/tmp/bah-on-eh-inline.mjs").write_text("\n".join(scripts))
           PY
           node --check /tmp/bah-on-eh-inline.mjs
