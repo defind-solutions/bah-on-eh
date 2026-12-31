@@ -33,3 +33,13 @@ test('local rules are explicitly marked as awaiting validation', () => {
   assert.match(html, /not yet locally validated/);
   assert.match(html, /practice mechanic is temporary/);
 });
+
+test('mobile rendering uses a lower pixel-ratio and shadow-map budget', () => {
+  assert.match(html, /mobileViewport\?1\.5:2/);
+  assert.match(html, /mobileViewport\?1024:2048/);
+});
+
+test('render loop pauses work while the page is backgrounded', () => {
+  assert.match(html, /if\(document\.hidden\)/);
+  assert.match(html, /last=0;requestAnimationFrame\(frame\);return/);
+});
