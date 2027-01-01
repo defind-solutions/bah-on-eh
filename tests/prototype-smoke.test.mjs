@@ -43,3 +43,8 @@ test('render loop pauses work while the page is backgrounded', () => {
   assert.match(html, /if\(document\.hidden\)/);
   assert.match(html, /last=0;requestAnimationFrame\(frame\);return/);
 });
+
+test('resetting a round clears any active aiming gesture and guide', () => {
+  assert.match(html, /function setup\(\)\{endAim\(\);targets\.forEach/);
+  assert.match(html, /function endAim\(\)\{drag=null;aim=null;if\(line\)\{scene\.remove\(line\);line=null\}/);
+});
