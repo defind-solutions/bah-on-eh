@@ -48,3 +48,8 @@ test('resetting a round clears any active aiming gesture and guide', () => {
   assert.match(html, /function setup\(\)\{endAim\(\);targets\.forEach/);
   assert.match(html, /function endAim\(\)\{drag=null;aim=null;if\(line\)\{scene\.remove\(line\);line=null\}/);
 });
+
+test('reduced-motion preference disables idle character movement', () => {
+  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.match(html, /if\(!reduceMotion\)kids\.forEach/);
+});
