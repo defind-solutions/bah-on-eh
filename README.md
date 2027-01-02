@@ -11,7 +11,10 @@ Open `index.html` in a modern browser.
 ## Publish with GitHub Pages
 In the repository, open Settings → Pages. Under Build and deployment, choose Deploy from a branch, select `main` and `/(root)`, then Save.
 
-## Accessibility and device support\nThe browser prototype respects the device's `prefers-reduced-motion: reduce` setting by disabling idle character movement while keeping the marble practice controls available. Mobile rendering also uses a reduced pixel-ratio and shadow-map budget. The scene imports Three.js from jsDelivr, so an internet connection is required.\n\n## Authenticity first
+## Accessibility and device support
+The browser prototype respects the device's `prefers-reduced-motion: reduce` setting by disabling idle character movement while keeping the marble practice controls available. Mobile rendering also uses a reduced pixel-ratio and shadow-map budget. The scene imports Three.js from jsDelivr, so an internet connection is required.
+
+## Authenticity first
 Before finalising gameplay, validate local equipment, rules, scoring, turn order, playing surfaces and regional variants with Bruneian players. Do not silently substitute rules from other countries.
 
 ## Roadmap
